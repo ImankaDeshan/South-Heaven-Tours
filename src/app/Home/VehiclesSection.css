@@ -1,0 +1,203 @@
+/* ==========================================================================
+   Compact Vehicles Fleet Section (Home) — South Heaven Tours
+   ========================================================================== */
+
+.home-vehicles {
+    background: var(--color-bg);
+    padding: 2.75rem 0 1.5rem;
+    position: relative;
+}
+
+.home-vehicles__inner {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 1.25rem;
+}
+
+/* Header */
+.home-vehicles__header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.home-vehicles__eyebrow {
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--color-accent);
+    margin: 0 0 0.35rem;
+}
+
+.home-vehicles__heading {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    font-size: clamp(1.25rem, 2.5vw, 1.7rem);
+    color: var(--color-text);
+    margin: 0;
+    line-height: 1.25;
+}
+
+.home-vehicles__heading span {
+    font-weight: 700;
+}
+
+.home-vehicles__view-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    text-decoration: none;
+    white-space: nowrap;
+    padding: 0.45rem 0.9rem;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--color-border);
+    transition: border-color var(--transition-base), background var(--transition-base), transform var(--transition-base);
+}
+
+.home-vehicles__view-all:hover {
+    border-color: var(--color-primary);
+    background: rgba(20, 119, 143, 0.06);
+}
+
+.home-vehicles__view-all svg {
+    font-size: 0.75rem;
+    transition: transform var(--transition-base);
+}
+
+.home-vehicles__view-all:hover svg {
+    transform: translateX(3px);
+}
+
+/* Grid / Horizontal Scroll on Smaller Screens */
+.home-vehicles__grid {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding: 0.25rem 0.15rem 0.5rem;
+}
+
+.home-vehicles__grid::-webkit-scrollbar {
+    display: none;
+}
+
+.home-vehicles__item {
+    flex: 0 0 215px;
+    scroll-snap-align: start;
+}
+
+@media (min-width: 1024px) {
+    .home-vehicles__grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 1.1rem;
+        overflow-x: visible;
+        padding: 0;
+    }
+
+    .home-vehicles__item {
+        flex: initial;
+        min-width: 0;
+    }
+}
+
+/* Compact Card */
+.home-vehicles__card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    transition: transform var(--transition-base), border-color var(--transition-base);
+}
+
+[data-theme="dark"] .home-vehicles__card {
+    background: #0c1821;
+}
+
+.home-vehicles__card:hover,
+.home-vehicles__card:focus-visible {
+    transform: translateY(-3px);
+    border-color: var(--color-primary);
+}
+
+.home-vehicles__card:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+/* Image */
+.home-vehicles__media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+}
+
+.home-vehicles__image {
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.4s ease;
+}
+
+.home-vehicles__card:hover .home-vehicles__image {
+    transform: scale(1.04);
+}
+
+/* Body */
+.home-vehicles__body {
+    padding: 0.75rem 0.9rem 0.9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    text-align: center;
+}
+
+.home-vehicles__name {
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-text);
+    margin: 0;
+    line-height: 1.3;
+}
+
+.home-vehicles__specs {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.85rem;
+    font-size: 0.78rem;
+    color: var(--color-text-soft);
+}
+
+.home-vehicles__spec {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.home-vehicles__spec svg {
+    color: var(--color-primary);
+    font-size: 0.75rem;
+}
+
+@media (max-width: 559px) {
+    .home-vehicles__header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

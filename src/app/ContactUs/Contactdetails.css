@@ -1,0 +1,152 @@
+.contact-details {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.contact-details__heading {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: clamp(1.4rem, 2vw, 1.8rem);
+    color: var(--color-text);
+    margin: 0 0 0.5rem;
+}
+
+.contact-details__intro {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--color-text-soft);
+    margin: 0 0 2rem;
+}
+
+.contact-details__cards {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-bottom: 2.5rem;
+}
+
+.contact-details__card {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.1rem;
+    padding: 1.25rem;
+    border-radius: 16px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+}
+
+.contact-details__card:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-primary);
+    box-shadow: 0 10px 25px rgba(10, 47, 61, 0.05);
+}
+
+/* Specific box shadow for dark theme card hover */
+[data-theme="dark"] .contact-details__card:hover {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+.contact-details__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: var(--color-primary);
+    color: var(--white-text-color);
+    font-size: 1.3rem;
+    box-shadow: 0 4px 12px rgba(11, 92, 115, 0.15);
+    transition: background var(--transition-base), transform var(--transition-base);
+}
+
+.contact-details__card:hover .contact-details__icon {
+    background: #2196F3;
+    color: var(--color-ocean-900);
+    transform: scale(1.05);
+}
+
+.contact-details__content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.contact-details__label {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-text-soft);
+    margin: 0;
+}
+
+.contact-details__value {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--color-text);
+    text-decoration: none;
+    font-weight: 500;
+    word-break: break-all;
+    transition: color var(--transition-base);
+}
+
+a.contact-details__value:hover {
+    color: var(--color-primary);
+}
+
+.contact-details__social-section {
+    margin-top: auto;
+    padding-top: 1rem;
+}
+
+.contact-details__social-heading {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-soft);
+    margin: 0 0 1rem;
+}
+
+.contact-details__social-list {
+    display: flex;
+    gap: 0.9rem;
+}
+
+.social-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    color: #ffffff;
+    font-size: 1.25rem;
+    transition: transform var(--transition-base), filter var(--transition-base), box-shadow var(--transition-base);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.social-icon:hover {
+    transform: translateY(-4px) scale(1.05);
+    filter: brightness(1.1);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.social-icon--instagram {
+    background: radial-gradient(circle at 30% 110%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+}
+
+.social-icon--facebook {
+    background: #1877f2;
+}
+
+.social-icon--tripadvisor {
+    background: #34e0a1;
+    color: #14202b;
+}

@@ -1,0 +1,284 @@
+/* ==========================================================================
+   Plan Trip Section — South Heaven Tours
+   ========================================================================== */
+
+.plan-trip {
+    background: var(--color-bg);
+    padding: 4.5rem 0 3.5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.plan-trip__inner {
+
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    align-items: center;
+    gap: 4rem;
+}
+
+/* --------------------------------------------------------------------------
+   Left Media Column
+   -------------------------------------------------------------------------- */
+.plan-trip__media-col {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.plan-trip__image-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.4s ease;
+}
+
+.plan-trip__image-wrapper:hover {
+    transform: scale(1.02);
+}
+
+.plan-trip__image {
+    width: 100%;
+    height: auto;
+    max-height: 520px;
+    object-fit: contain;
+    display: block;
+
+}
+
+[data-theme="dark"] .plan-trip__image {
+    filter: drop-shadow(0 16px 36px rgba(0, 0, 0, 0.5));
+}
+
+/* --------------------------------------------------------------------------
+   Right Content Column
+   -------------------------------------------------------------------------- */
+.plan-trip__content-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.plan-trip__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-family: var(--font-heading);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--color-ocean-700);
+    background: rgba(11, 92, 115, 0.08);
+    border: 1px solid rgba(11, 92, 115, 0.14);
+    padding: 0.4rem 0.95rem;
+    border-radius: var(--radius-full);
+    margin-bottom: 1.15rem;
+}
+
+.plan-trip__eyebrow-icon {
+    font-size: 0.85rem;
+    color: var(--color-accent-strong);
+}
+
+[data-theme="dark"] .plan-trip__eyebrow {
+    color: var(--color-primary);
+    background: rgba(79, 184, 214, 0.1);
+    border-color: rgba(79, 184, 214, 0.2);
+}
+
+[data-theme="dark"] .plan-trip__eyebrow-icon {
+    color: var(--color-accent);
+}
+
+/* Heading */
+.plan-trip__title {
+    font-family: var(--font-heading);
+    font-size: clamp(1.85rem, 2.5vw, 2.75rem);
+    line-height: 1.22;
+    margin: 0 0 1.35rem;
+    letter-spacing: -0.02em;
+    color: var(--color-text);
+}
+
+.plan-trip__title-bold {
+    font-weight: 650;
+    color: #0a2f3d;
+}
+
+.plan-trip__title-light {
+    font-weight: 400;
+    color: #1e3a47;
+}
+
+[data-theme="dark"] .plan-trip__title-bold {
+    color: #ffffff;
+}
+
+[data-theme="dark"] .plan-trip__title-light {
+    color: #cbd5e1;
+}
+
+/* Description */
+.plan-trip__description {
+    font-family: var(--font-body);
+    font-size: clamp(0.925rem, 0.8vw, 1.025rem);
+    line-height: 1.75;
+    color: var(--color-text-soft);
+    margin: 0 0 2.25rem;
+    max-width: 700px;
+    text-align: justify;
+}
+
+/* --------------------------------------------------------------------------
+   Action Buttons
+   -------------------------------------------------------------------------- */
+.plan-trip__actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.15rem;
+}
+
+.plan-trip__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 0.85rem 2rem;
+    border-radius: var(--radius-full);
+    text-decoration: none;
+    cursor: pointer;
+    transition: all var(--transition-base);
+    border: 2px solid transparent;
+    outline: none;
+}
+
+.plan-trip__btn-icon {
+    font-size: 0.95rem;
+}
+
+/* Primary Button (Solid Ocean Blue Pill) */
+.plan-trip__btn--primary {
+    background: #004d7c;
+    color: #ffffff;
+    border-color: #004d7c;
+    box-shadow: 0 4px 14px rgba(0, 77, 124, 0.22);
+}
+
+.plan-trip__btn--primary:hover,
+.plan-trip__btn--primary:focus-visible {
+    background: #003657;
+    border-color: #003657;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(0, 77, 124, 0.32);
+}
+
+.plan-trip__btn--primary:active {
+    transform: translateY(0);
+}
+
+/* Secondary Button (Outlined Ocean Blue Pill) */
+.plan-trip__btn--secondary {
+    background: transparent;
+    color: #004d7c;
+    border-color: #004d7c;
+}
+
+.plan-trip__btn--secondary:hover,
+.plan-trip__btn--secondary:focus-visible {
+    background: rgba(0, 77, 124, 0.08);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(0, 77, 124, 0.12);
+}
+
+.plan-trip__btn--secondary:active {
+    transform: translateY(0);
+}
+
+/* Dark theme button overrides */
+[data-theme="dark"] .plan-trip__btn--primary {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #0a1620;
+    box-shadow: 0 4px 16px rgba(79, 184, 214, 0.25);
+}
+
+[data-theme="dark"] .plan-trip__btn--primary:hover,
+[data-theme="dark"] .plan-trip__btn--primary:focus-visible {
+    background: var(--color-primary-strong);
+    border-color: var(--color-primary-strong);
+    box-shadow: 0 8px 24px rgba(79, 184, 214, 0.4);
+}
+
+[data-theme="dark"] .plan-trip__btn--secondary {
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+    background: transparent;
+}
+
+[data-theme="dark"] .plan-trip__btn--secondary:hover,
+[data-theme="dark"] .plan-trip__btn--secondary:focus-visible {
+    background: rgba(79, 184, 214, 0.12);
+    border-color: var(--color-primary-strong);
+    color: var(--color-primary-strong);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Styles
+   -------------------------------------------------------------------------- */
+@media (max-width: 992px) {
+    .plan-trip {
+        padding: 3.5rem 0 2.5rem;
+    }
+
+    .plan-trip__inner {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        text-align: center;
+    }
+
+    .plan-trip__content-col {
+        align-items: center;
+    }
+
+    .plan-trip__description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .plan-trip__actions {
+        justify-content: center;
+    }
+
+    .plan-trip__image-wrapper {
+        max-width: 380px;
+    }
+}
+
+@media (max-width: 540px) {
+    .plan-trip {
+        padding: 2.5rem 0 2rem;
+    }
+
+    .plan-trip__actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .plan-trip__btn {
+        width: 100%;
+    }
+
+    .plan-trip__image-wrapper {
+        max-width: 300px;
+    }
+}

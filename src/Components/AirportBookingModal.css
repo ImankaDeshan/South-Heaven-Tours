@@ -1,0 +1,614 @@
+/* ==========================================================================
+   Airport Booking Modal — South Heaven Tours
+   Arrivals & Drop-off Dedicated Slider Modal
+   ========================================================================== */
+
+/* Modal Overlay */
+.airport-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 22, 32, 0.72);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    padding: 1.25rem;
+    animation: airportModalFadeIn 0.3s ease-out;
+}
+
+/* Modal Card */
+.airport-modal-card {
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 24px;
+    width: 100%;
+    max-width: 540px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 2.25rem;
+    position: relative;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
+    animation: airportModalSlideUp 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Custom Scrollbar for Card */
+.airport-modal-card::-webkit-scrollbar {
+    width: 6px;
+}
+
+.airport-modal-card::-webkit-scrollbar-thumb {
+    background: rgba(11, 92, 115, 0.2);
+    border-radius: 999px;
+}
+
+.airport-modal-card::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* Close Button */
+.airport-modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: var(--color-bg-soft);
+    border: 1px solid var(--color-border);
+    font-size: 1rem;
+    color: var(--color-text-soft);
+    cursor: pointer;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+    z-index: 5;
+}
+
+.airport-modal-close:hover {
+    background: var(--color-ocean-900);
+    color: #ffffff;
+    border-color: var(--color-ocean-900);
+    transform: rotate(90deg);
+}
+
+/* Modal Header */
+.airport-modal-header {
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.airport-modal-title {
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--color-text);
+    margin: 0 0 0.25rem;
+    letter-spacing: -0.01em;
+}
+
+.airport-modal-subtitle {
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    color: var(--color-text-soft);
+    margin: 0 0 1.25rem;
+}
+
+/* --------------------------------------------------------------------------
+   Top Slider Switch (Arrivals / Drop off)
+   -------------------------------------------------------------------------- */
+.airport-modal-slider-box {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.airport-modal-slider-track {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--color-bg-soft);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    padding: 4px;
+    width: 100%;
+    max-width: 380px;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+/* Sliding active pill indicator */
+.airport-modal-slider-thumb {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 4px;
+    width: calc(50% - 4px);
+    background: var(--color-ocean-900);
+    border-radius: var(--radius-full);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 3px 10px rgba(10, 47, 61, 0.25);
+}
+
+[data-theme="dark"] .airport-modal-slider-thumb {
+    background: var(--color-primary);
+    box-shadow: 0 3px 10px rgba(79, 184, 214, 0.3);
+}
+
+.airport-modal-slider-track--arrivals .airport-modal-slider-thumb {
+    transform: translateX(0%);
+}
+
+.airport-modal-slider-track--dropoff .airport-modal-slider-thumb {
+    transform: translateX(100%);
+}
+
+/* Option Buttons */
+.airport-modal-slider-option {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.75rem 1.25rem;
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-full);
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-text-soft);
+    cursor: pointer;
+    transition: color 0.25s ease;
+    user-select: none;
+    outline: none;
+}
+
+.airport-modal-slider-icon {
+    font-size: 1rem;
+    transition: transform 0.3s ease;
+}
+
+.airport-modal-slider-option--active {
+    color: #ffffff !important;
+}
+
+[data-theme="dark"] .airport-modal-slider-option--active {
+    color: #0a1620 !important;
+}
+
+.airport-modal-slider-option--active .airport-modal-slider-icon {
+    transform: scale(1.1);
+}
+
+/* Route Indicator Text */
+.airport-modal-route-indicator {
+    font-size: 0.8rem;
+    color: var(--color-ocean-700);
+    background: rgba(11, 92, 115, 0.08);
+    border: 1px solid rgba(11, 92, 115, 0.12);
+    border-radius: var(--radius-full);
+    padding: 0.35rem 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+[data-theme="dark"] .airport-modal-route-indicator {
+    color: var(--color-primary);
+    background: rgba(79, 184, 214, 0.1);
+    border-color: rgba(79, 184, 214, 0.2);
+}
+
+/* --------------------------------------------------------------------------
+   Form Layout & Inputs
+   -------------------------------------------------------------------------- */
+.airport-modal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+}
+
+/* Input Group */
+.airport-input-group {
+    background: var(--color-bg-soft);
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    transition: border-color 0.25s ease;
+    position: relative;
+}
+
+.airport-input-group:focus-within {
+    border-color: var(--color-primary);
+}
+
+.airport-input-icon {
+    color: var(--color-ocean-700);
+    font-size: 1.2rem;
+    margin-top: 0.5rem;
+    display: flex;
+    align-items: center;
+}
+
+[data-theme="dark"] .airport-input-icon {
+    color: var(--color-primary);
+}
+
+.airport-input-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.airport-input-wrapper-small {
+    flex: 1;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    width: 100%;
+}
+
+.airport-input-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.25rem;
+}
+
+.airport-input-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: capitalize;
+    color: var(--color-ocean-700);
+    letter-spacing: 0.02em;
+
+}
+
+[data-theme="dark"] .airport-input-label {
+    color: var(--color-primary);
+}
+
+.airport-input-label-small {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--color-ocean-700);
+    margin-bottom: 0.25rem;
+    letter-spacing: 0.05em;
+    display: flex;
+}
+
+[data-theme="dark"] .airport-input-label-small {
+    color: var(--color-primary);
+}
+
+.airport-badge {
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    background: var(--color-ocean-900);
+    color: #ffffff;
+    padding: 0.15rem 0.5rem;
+    border-radius: var(--radius-full);
+}
+
+[data-theme="dark"] .airport-badge {
+    background: var(--color-primary);
+    color: #0a1620;
+}
+
+/* Input Fields */
+.airport-input-field {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-family: var(--font-body);
+    font-size: 0.925rem;
+    color: var(--color-text);
+    padding: 0;
+}
+
+.airport-input-field::placeholder {
+    color: var(--color-text-soft);
+    opacity: 0.7;
+}
+
+.airport-input-field--error {
+    color: #e53e3e;
+}
+
+/* Inline icon for date & time */
+.airport-input-with-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.airport-field-inline-icon {
+    position: absolute;
+    right: 0;
+    color: var(--color-ocean-700);
+    font-size: 1rem;
+    pointer-events: none;
+}
+
+[data-theme="dark"] .airport-field-inline-icon {
+    color: var(--color-primary);
+}
+
+.airport-input-field--date,
+.airport-input-field--time {
+    cursor: pointer;
+}
+
+/* Hide native icon triggers and stretch across input to trigger picker on click */
+.airport-input-field--date::-webkit-calendar-picker-indicator,
+.airport-input-field--time::-webkit-calendar-picker-indicator {
+    background: transparent;
+    bottom: 0;
+    color: transparent;
+    cursor: pointer;
+    height: auto;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: auto;
+}
+
+/* Row layout for Date & Time */
+.airport-modal-row {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.airport-input-group--half {
+    flex: 1;
+    align-items: center;
+}
+
+/* Select Field */
+.airport-select-wrapper {
+    width: 100%;
+}
+
+.airport-select-field {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-family: var(--font-body);
+    font-size: 0.925rem;
+    color: var(--color-text);
+    cursor: pointer;
+}
+
+.airport-select-field option {
+    background: var(--color-surface);
+    color: var(--color-text);
+}
+
+/* Autocomplete Dropdown */
+.airport-autocomplete-dropdown {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    list-style: none;
+    padding: 0.4rem 0;
+    margin: 0;
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 100;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.airport-autocomplete-item {
+    padding: 0.65rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.85rem;
+    color: var(--color-text);
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.airport-autocomplete-item:hover {
+    background: var(--color-bg-soft);
+}
+
+.airport-suggestion-icon {
+    font-size: 0.9rem;
+}
+
+.airport-suggestion-text {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* --------------------------------------------------------------------------
+   Vehicle Selection Grid
+   -------------------------------------------------------------------------- */
+.airport-vehicle-selection {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.airport-vehicles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.65rem;
+    margin-top: 0.5rem;
+}
+
+.airport-vehicle-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid var(--color-border);
+    border-radius: 12px;
+    background: var(--color-bg);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+    min-height: 85px;
+    user-select: none;
+}
+
+.airport-vehicle-tile:hover {
+    border-color: var(--color-primary);
+}
+
+.airport-vehicle-tile--selected {
+    border-color: var(--color-primary);
+    box-shadow: 0 4px 12px rgba(20, 119, 143, 0.15);
+}
+
+[data-theme="dark"] .airport-vehicle-tile--selected {
+    border-color: var(--color-primary);
+}
+
+.airport-vehicle-icon-placeholder {
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-primary);
+    font-size: 1.5rem;
+    margin-bottom: 0.35rem;
+}
+
+[data-theme="dark"] .airport-vehicle-icon-placeholder {
+    color: var(--color-primary);
+}
+
+.airport-vehicle-image-wrapper {
+    width: 100%;
+    height: 70px;
+    padding: 0.2rem;
+}
+
+.airport-vehicle-img {
+    width: 100%;
+    height: 100%;
+    margin-bottom: 0.35rem;
+    object-fit: cover;
+    transition: transform 0.2s ease;
+}
+
+.airport-vehicle-tile:hover .airport-vehicle-img {
+    transform: scale(1.05);
+}
+
+.airport-vehicle-name {
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.5rem;
+    color: var(--color-text);
+    line-height: 1.2;
+}
+
+/* --------------------------------------------------------------------------
+   Submit Button
+   -------------------------------------------------------------------------- */
+.airport-modal-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    background: #25d366;
+    color: #ffffff;
+    border: none;
+    border-radius: var(--radius-full);
+    padding: 0.95rem 1.5rem;
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    transition: background 0.25s ease, transform 0.25s ease;
+    width: 100%;
+    margin-top: 0.5rem;
+}
+
+.airport-modal-submit:hover {
+    background: #20ba5a;
+    transform: translateY(-2px);
+}
+
+.airport-modal-submit:active {
+    transform: translateY(0);
+}
+
+.airport-modal-submit-icon {
+    font-size: 1.25rem;
+}
+
+/* --------------------------------------------------------------------------
+   Animations & Responsive
+   -------------------------------------------------------------------------- */
+@keyframes airportModalFadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes airportModalSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 600px) {
+    .airport-modal-card {
+        padding: 1.75rem 1.25rem;
+        max-height: 95vh;
+    }
+
+    .airport-modal-row {
+        flex-direction: column;
+    }
+
+    .airport-vehicles-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .airport-modal-slider-option {
+        font-size: 0.85rem;
+        padding: 0.65rem 0.85rem;
+    }
+}

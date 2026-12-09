@@ -1,0 +1,689 @@
+/* ==========================================================================
+   Airport Transfers Dedicated Page — South Heaven Tours
+   Follows Ocean Blue / Warm Gold design tokens & light/dark themes
+   ========================================================================== */
+
+.airport-page {
+    background: var(--color-bg);
+    padding: 3rem 0 5rem;
+    padding-top: 108px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+.airport-page__bg-map {
+    position: absolute;
+    top: 100px;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: top right;
+    opacity: 0.04;
+    pointer-events: none;
+    z-index: 0;
+}
+
+[data-theme="dark"] .airport-page__bg-map {
+    filter: brightness(0.85) contrast(1.15) invert(0.05);
+}
+
+.airport-page__inner {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 1.25rem;
+    position: relative;
+    z-index: 1;
+}
+
+.airport-page__eyebrow {
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--color-accent);
+    margin: 0 0 0.55rem;
+}
+
+.airport-page__heading {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    font-size: clamp(1.5rem, 3.1vw, 2.35rem);
+    color: var(--color-text);
+    line-height: 1.22;
+    margin: 0 0 1rem;
+}
+
+.airport-page__heading span {
+    font-weight: 700;
+}
+
+.airport-page__subheading {
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: var(--color-text-soft);
+    margin: 0 0 1.5rem;
+}
+
+.airport-section__header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.airport-section__heading {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    font-size: clamp(1.3rem, 2.5vw, 1.85rem);
+    color: var(--color-text);
+    line-height: 1.28;
+    margin: 0;
+}
+
+.airport-section__heading span {
+    font-weight: 700;
+}
+
+/* Buttons */
+.airport-page__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.85rem 1.5rem;
+    border-radius: var(--radius-full);
+    font-family: var(--font-heading);
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+    transition: transform var(--transition-base), background var(--transition-base), border-color var(--transition-base);
+}
+
+.airport-page__btn:hover {
+    transform: translateY(-2px);
+}
+
+.airport-page__btn--primary {
+    background: var(--color-primary);
+    color: var(--color-text-inverse);
+}
+
+.airport-page__btn--primary:hover {
+    background: var(--color-primary-strong);
+}
+
+.airport-page__btn--whatsapp {
+    background: #25d366;
+    color: #082315;
+}
+
+.airport-page__btn--accent {
+    background: var(--color-accent);
+    color: #0a2f3d;
+}
+
+.airport-page__btn--outline-light {
+    background: transparent;
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.35);
+}
+
+.airport-page__btn--outline-light:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* --------------------------------------------------------------------------
+   Hero Section
+   -------------------------------------------------------------------------- */
+.airport-hero {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+    align-items: center;
+    margin-bottom: 4.5rem;
+}
+
+@media (min-width: 900px) {
+    .airport-hero {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 3rem;
+    }
+}
+
+.airport-hero__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+    margin-bottom: 1.75rem;
+}
+
+.airport-hero__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--color-text);
+}
+
+.airport-hero__badge svg {
+    color: var(--color-primary);
+    font-size: 0.9rem;
+}
+
+.airport-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+}
+
+.airport-hero__image-card {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 24px;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    background: #ffffff;
+}
+
+.airport-hero__image {
+    object-fit: cover;
+    object-position: center;
+}
+
+.airport-hero__location-pill {
+    position: absolute;
+    left: 1rem;
+    bottom: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.5rem 0.95rem;
+    border-radius: var(--radius-full);
+    background: rgba(10, 47, 61, 0.9);
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 500;
+    backdrop-filter: blur(6px);
+}
+
+.airport-hero__location-pill svg {
+    color: var(--color-accent);
+}
+
+/* --------------------------------------------------------------------------
+   Arrivals & Departures
+   -------------------------------------------------------------------------- */
+.airport-modes {
+    margin-bottom: 4.5rem;
+}
+
+.airport-modes__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    .airport-modes__grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.airport-mode-card {
+    background: var(--color-bg-soft);
+    border: 1px solid var(--color-border);
+    border-radius: 20px;
+    padding: 1.9rem 1.75rem;
+    transition: border-color var(--transition-base), transform var(--transition-base);
+}
+
+.airport-mode-card:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-3px);
+}
+
+.airport-mode-card__top {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.airport-mode-card__icon {
+    width: 52px;
+    height: 52px;
+    border-radius: var(--radius-full);
+    background: rgba(20, 119, 143, 0.12);
+    color: var(--color-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    flex-shrink: 0;
+}
+
+.airport-mode-card__tag {
+    display: inline-block;
+    font-family: var(--font-heading);
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--color-accent);
+    margin-bottom: 0.2rem;
+}
+
+.airport-mode-card__title {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--color-text);
+    margin: 0;
+}
+
+.airport-mode-card__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.airport-mode-card__list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--color-text-soft);
+}
+
+.airport-mode-card__list svg {
+    color: var(--color-primary);
+    font-size: 0.9rem;
+    margin-top: 0.25rem;
+    flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Benefits Grid
+   -------------------------------------------------------------------------- */
+.airport-benefits {
+    margin-bottom: 4.5rem;
+}
+
+.airport-benefits__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+    .airport-benefits__grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .airport-benefits__grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.airport-benefit-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 18px;
+    padding: 1.65rem 1.35rem;
+    transition: border-color var(--transition-base), transform var(--transition-base);
+}
+
+.airport-benefit-card:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-3px);
+}
+
+.airport-benefit-card__icon {
+    width: 46px;
+    height: 46px;
+    border-radius: var(--radius-full);
+    background: rgba(20, 119, 143, 0.1);
+    color: var(--color-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+}
+
+.airport-benefit-card__title {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-text);
+    margin: 0 0 0.45rem;
+}
+
+.airport-benefit-card__desc {
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: var(--color-text-soft);
+    margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Popular Routes
+   -------------------------------------------------------------------------- */
+.airport-routes {
+    margin-bottom: 4.5rem;
+}
+
+.airport-routes__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+}
+
+@media (min-width: 640px) {
+    .airport-routes__grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .airport-routes__grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.airport-route-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 18px;
+    padding: 1.45rem 1.4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+    transition: border-color var(--transition-base), transform var(--transition-base);
+}
+
+.airport-route-card:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-3px);
+}
+
+.airport-route-card__from {
+    display: block;
+    font-size: 0.76rem;
+    font-weight: 500;
+    color: var(--color-text-soft);
+    margin-bottom: 0.25rem;
+}
+
+.airport-route-card__to {
+    font-family: var(--font-heading);
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: var(--color-text);
+    margin: 0;
+}
+
+.airport-route-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    font-size: 0.82rem;
+    color: var(--color-text-soft);
+}
+
+.airport-route-card__meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.airport-route-card__meta svg {
+    color: var(--color-accent);
+}
+
+.airport-route-card__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0.65rem 1rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    background: var(--color-bg-soft);
+    color: var(--color-primary);
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background var(--transition-base), border-color var(--transition-base), color var(--transition-base);
+}
+
+.airport-route-card__btn:hover {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-text-inverse);
+}
+
+/* --------------------------------------------------------------------------
+   Fleet Strip
+   -------------------------------------------------------------------------- */
+.airport-fleet {
+    margin-bottom: 4.5rem;
+}
+
+.airport-fleet__header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+@media (max-width: 559px) {
+    .airport-fleet__header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+.airport-fleet__all-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    text-decoration: none;
+    white-space: nowrap;
+    padding: 0.45rem 0.9rem;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--color-border);
+    transition: border-color var(--transition-base), background var(--transition-base);
+}
+
+.airport-fleet__all-link:hover {
+    border-color: var(--color-primary);
+    background: rgba(20, 119, 143, 0.06);
+}
+
+.airport-fleet__grid {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding: 0.25rem 0.15rem 0.5rem;
+}
+
+.airport-fleet__grid::-webkit-scrollbar {
+    display: none;
+}
+
+.airport-fleet__item {
+    flex: 0 0 215px;
+    scroll-snap-align: start;
+}
+
+@media (min-width: 1024px) {
+    .airport-fleet__grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 1.1rem;
+        overflow-x: visible;
+        padding: 0;
+    }
+
+    .airport-fleet__item {
+        flex: initial;
+        min-width: 0;
+    }
+}
+
+.airport-fleet__card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    transition: transform var(--transition-base), border-color var(--transition-base);
+}
+
+[data-theme="dark"] .airport-fleet__card {
+    background: #0c1821;
+}
+
+.airport-fleet__card:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-primary);
+}
+
+.airport-fleet__media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+}
+
+.airport-fleet__image {
+    object-fit: cover;
+    object-position: center;
+}
+
+.airport-fleet__body {
+    padding: 0.75rem 0.9rem 0.9rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.airport-fleet__name {
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-text);
+    margin: 0;
+}
+
+.airport-fleet__specs {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.85rem;
+    font-size: 0.78rem;
+    color: var(--color-text-soft);
+}
+
+.airport-fleet__specs span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.airport-fleet__specs svg {
+    color: var(--color-primary);
+    font-size: 0.75rem;
+}
+
+/* --------------------------------------------------------------------------
+   Bottom CTA Banner
+   -------------------------------------------------------------------------- */
+.airport-cta {
+    background: var(--color-ocean-900);
+    color: #ffffff;
+    border-radius: 24px;
+    padding: 2.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+}
+
+[data-theme="dark"] .airport-cta {
+    background: var(--color-bg-soft);
+    border: 1px solid var(--color-border);
+}
+
+@media (min-width: 900px) {
+    .airport-cta {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 3rem 3.25rem;
+    }
+}
+
+.airport-cta__content {
+    max-width: 580px;
+}
+
+.airport-cta__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-heading);
+    font-size: 0.74rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--color-accent);
+    margin: 0 0 0.6rem;
+}
+
+.airport-cta__heading {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: clamp(1.3rem, 2.4vw, 1.85rem);
+    color: #ffffff;
+    margin: 0 0 0.65rem;
+    line-height: 1.25;
+}
+
+.airport-cta__text {
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.82);
+    margin: 0;
+}
+
+.airport-cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+}

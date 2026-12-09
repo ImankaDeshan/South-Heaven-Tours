@@ -1,0 +1,67 @@
+/* ==========================================================================
+   South Heaven Tours — Design Tokens
+   Ocean Blue / Warm Gold / Light Gray palette
+   ========================================================================== */
+
+:root {
+    /* Brand colors */
+    --color-ocean-900: #0a2f3d;
+    --color-ocean-700: #0b5c73;
+    --color-ocean-500: #14778f;
+    --color-gold-500: #d9a441;
+    --color-gold-600: #c08a2a;
+
+    /* Light theme (default) */
+    --color-bg: #ffffff;
+    --color-bg-soft: #f6f5f1;
+    --color-surface: #ffffff;
+    --color-text: #14202b;
+    --color-text-soft: #4c5a64;
+    --color-text-inverse: #ffffff;
+    --color-border: rgba(11, 92, 115, 0.14);
+    --color-primary: var(--color-ocean-700);
+    --color-primary-strong: var(--color-ocean-900);
+    --color-accent: var(--color-gold-500);
+    --color-accent-strong: var(--color-gold-600);
+    --color-overlay: rgba(10, 47, 61, 0.8);
+    --white-text-color: rgb(255, 255, 255);
+    --rating-star-color: #d1d1d1;
+    --tag-background-color: #e6edf3;
+
+    /* Typography */
+    --font-heading: "Poppins", sans-serif;
+    --font-body: "Poppins", sans-serif;
+
+    /* Layout */
+    --nav-height: 76px;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-full: 999px;
+    --container-max: 1240px;
+    --transition-base: 200ms ease;
+}
+
+[data-theme="dark"] {
+    --color-bg: #0a1620;
+    --color-bg-soft: #0f2029;
+    --color-surface: #101f29;
+    --color-text: #ffffff;
+    --color-text-soft: #a9b8c2;
+    --color-text-inverse: #0a1620;
+    --color-border: rgba(255, 255, 255, 0.1);
+    --color-primary: #4fb8d6;
+    --color-primary-strong: #7fd0e6;
+    --color-accent: #e9b85b;
+    --color-accent-strong: #f0c877;
+    --color-overlay: rgba(10, 47, 61, 0.8);
+    --hero-overlay-light: rgba(10, 47, 61, 0.55);
+    --rating-star-color: #a9b8c2;
+    --tag-background-color: #203546;
+}
+
+body {
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    transition: background var(--transition-base), color var(--transition-base);
+}

@@ -1,0 +1,121 @@
+.contact-page {
+    background: var(--color-bg);
+    padding: 3rem 0 4.5rem;
+    padding-top: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.contact-page__inner {
+    margin: 0 auto;
+    padding: 0 1.25rem;
+    position: relative;
+}
+
+.contact-page__header {
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    margin: 0 auto 3rem;
+}
+
+.contact-page__heading {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: clamp(1.1rem, 1.3vw, 2.35rem);
+    color: var(--color-text);
+    margin: 0 0 1rem;
+    line-height: 1.3;
+}
+
+.contact-page__subheading {
+    font-size: 0.85rem;
+    line-height: 1.7;
+    max-width: 100ch;
+    color: var(--color-text-soft);
+    margin: 0;
+}
+
+/* Mobile-first: single column, form -> details -> map */
+.contact-page__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    margin-bottom: 3.5rem;
+    position: relative;
+    z-index: 1;
+    max-width: var(--container-max);
+}
+
+/* Background Map styling */
+.contact-page__bg-map {
+    position: absolute;
+    top: 120px;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center right;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.06;
+    /* Subtle watermark on mobile */
+    transition: transform var(--transition-base), opacity var(--transition-base), width var(--transition-base), right var(--transition-base);
+}
+
+[data-theme="dark"] .contact-page__bg-map {
+    filter: brightness(0.8) contrast(1.15) invert(0.05);
+}
+
+/* Tablet: form + details side by side */
+@media (min-width: 720px) {
+    .contact-page__grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas: "form details";
+        gap: 3rem;
+    }
+
+    .contact-page__grid>.contact-form {
+        grid-area: form;
+    }
+
+    .contact-page__grid>.contact-details {
+        grid-area: details;
+    }
+}
+
+/* Desktop: form | details side-by-side (stretching full container width), map watermark in the background */
+@media (min-width: 1100px) {
+    .contact-page__inner {
+        padding: 0 3rem;
+    }
+
+    .contact-page__grid {
+        grid-template-columns: 1.2fr 1fr;
+        grid-template-areas: "form details";
+        max-width: 100%;
+        gap: 3rem;
+        max-width: var(--container-max);
+    }
+
+    /* Map watermark overlay placed behind the contact details & form cards */
+    .contact-page__bg-map {
+        left: auto;
+        right: 2%;
+        top: 120px;
+        bottom: 80px;
+        width: 45%;
+        opacity: 0.12;
+        z-index: 0;
+        filter: none;
+    }
+
+    [data-theme="dark"] .contact-page__bg-map {
+        filter: brightness(0.7) contrast(1.1) invert(0.05);
+        opacity: 0.08;
+    }
+}

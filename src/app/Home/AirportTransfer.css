@@ -1,0 +1,397 @@
+/* ==========================================================================
+   Airport Transfer Section — South Heaven Tours
+   Flat Clean Aesthetic (Zero Shadows & Zero Hover Shadows)
+   ========================================================================== */
+
+.airport-transfer {
+    background: var(--color-bg);
+    padding: 2.5rem 0 3.5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.airport-transfer__inner {
+    margin: 0 auto;
+    padding: 0 1.25rem;
+    align-items: center;
+    max-width: 1440px;
+}
+
+/* --------------------------------------------------------------------------
+   Card Container (Flat, No Shadows)
+   -------------------------------------------------------------------------- */
+.airport-transfer__card {
+    position: relative;
+    background-color: #ffffff;
+    border-radius: 24px;
+    overflow: hidden;
+    display: grid;
+    align-items: center;
+    grid-template-columns: 1fr 1fr;
+}
+
+[data-theme="dark"] .airport-transfer__card {
+    background-color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   Background Photographic Layer
+   -------------------------------------------------------------------------- */
+.airport-transfer__media {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.airport-transfer__image {
+    object-fit: contain;
+    object-position: right center;
+    transition: transform 0.6s ease;
+}
+
+.airport-transfer__card:hover .airport-transfer__image {
+    transform: scale(1.02);
+}
+
+/* Feathered gradient mask to ensure razor-sharp text readability */
+.airport-transfer__gradient-mask {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg,
+            #ffffff 0%,
+            #ffffff 42%,
+            rgba(255, 255, 255, 0.92) 52%,
+            rgba(255, 255, 255, 0.45) 66%,
+            rgba(255, 255, 255, 0) 80%);
+}
+
+/* --------------------------------------------------------------------------
+   Content Column
+   -------------------------------------------------------------------------- */
+.airport-transfer__flex {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+
+.airport-transfer__content {
+    position: relative;
+    z-index: 2;
+    padding: 4rem 3.5rem;
+    width: 100%;
+}
+
+/* Main Heading */
+.airport-transfer__heading {
+    font-family: var(--font-heading);
+    font-size: clamp(1.9rem, 2.7vw, 2.65rem);
+    line-height: 1.2;
+    color: var(--color-ocean-900);
+    margin: 0 0 1rem;
+    letter-spacing: -0.02em;
+}
+
+.airport-transfer__heading-light {
+    font-weight: 400;
+    color: var(--color-ocean-900);
+}
+
+.airport-transfer__heading-bold {
+    font-weight: 700;
+    color: var(--color-ocean-900);
+}
+
+.airport-transfer__heading-sub {
+    display: block;
+    font-weight: 500;
+    color: var(--color-ocean-900);
+    margin-top: 0.25rem;
+}
+
+/* Subtitle */
+.airport-transfer__subtitle {
+    font-family: var(--font-body);
+    font-size: clamp(0.95rem, 1.05vw, 1.05rem);
+    line-height: 1.5;
+    color: var(--color-ocean-900);
+    margin: 0 0 2.25rem;
+    font-weight: 400;
+}
+
+.airport-transfer__subtitle strong {
+    font-weight: 700;
+    color: var(--color-ocean-900);
+}
+
+/* --------------------------------------------------------------------------
+   Key Features Row
+   -------------------------------------------------------------------------- */
+.airport-transfer__features {
+    display: flex;
+    align-items: flex-start;
+    gap: 2.25rem;
+    margin-bottom: 2.5rem;
+    width: 100%;
+}
+
+.airport-transfer__feature {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    min-width: 80px;
+}
+
+/* Feature Icon Circle (Flat, No Shadows) */
+.airport-transfer__icon-circle {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1.8px solid var(--color-ocean-900);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-ocean-900);
+    background: transparent;
+    transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.airport-transfer__feature:hover .airport-transfer__icon-circle {
+    transform: translateY(-2px);
+    background: rgba(10, 47, 61, 0.08);
+}
+
+.airport-transfer__plane-icon {
+    font-size: 1.35rem;
+    color: var(--color-ocean-900);
+    transform: rotate(-45deg);
+    transition: transform 0.3s ease;
+}
+
+.airport-transfer__feature:hover .airport-transfer__plane-icon {
+    transform: rotate(-35deg) scale(1.08);
+}
+
+.airport-transfer__feature-svg {
+    font-size: 1.5rem;
+    color: var(--color-ocean-900);
+}
+
+.airport-transfer__driver-icon {
+    font-size: 1.35rem;
+    color: var(--color-ocean-900);
+}
+
+/* Feature Label */
+.airport-transfer__feature-label {
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--color-ocean-900);
+    margin-top: 0.65rem;
+    letter-spacing: -0.01em;
+}
+
+/* --------------------------------------------------------------------------
+   CTA Action Buttons (Flat, No Shadows)
+   -------------------------------------------------------------------------- */
+.airport-transfer__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem;
+}
+
+.airport-transfer__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.85rem;
+    background: var(--color-ocean-900);
+    color: #ffffff;
+    border: 2px solid var(--color-ocean-900);
+    border-radius: var(--radius-full);
+    padding: 0.85rem 2.25rem;
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+    outline: none;
+}
+
+.airport-transfer__btn--secondary {
+    background: transparent;
+    color: var(--color-ocean-900);
+    border-color: var(--color-ocean-900);
+}
+
+.airport-transfer__btn--secondary .airport-transfer__btn-arrow {
+    color: var(--color-ocean-900);
+}
+
+.airport-transfer__btn--secondary:hover {
+    background: rgba(10, 47, 61, 0.08);
+    border-color: var(--color-ocean-900);
+    color: var(--color-ocean-900);
+}
+
+.airport-transfer__btn--secondary:active {
+    background: rgba(10, 47, 61, 0.14);
+    border-color: var(--color-ocean-900);
+}
+
+.airport-transfer__btn-arrow {
+    font-size: 1.35rem;
+    color: #ffffff;
+    transition: transform 0.3s ease;
+}
+
+.airport-transfer__btn:hover {
+    background: #061e27;
+    border-color: #061e27;
+    transform: translateY(-2px);
+}
+
+.airport-transfer__btn:hover .airport-transfer__btn-arrow {
+    transform: translateX(4px);
+}
+
+.airport-transfer__btn:active {
+    transform: translateY(0);
+    background: #04141a;
+    border-color: #04141a;
+}
+
+.airport-transfer__btn:focus-visible {
+    outline: 2px solid var(--color-ocean-900);
+    outline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Design
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+    .airport-transfer__content {
+        padding: 3rem 2.5rem;
+    }
+
+    .airport-transfer__gradient-mask {
+        background: linear-gradient(90deg,
+                #ffffff 0%,
+                #ffffff 50%,
+                rgba(255, 255, 255, 0.94) 62%,
+                rgba(255, 255, 255, 0.5) 75%,
+                rgba(255, 255, 255, 0) 90%);
+    }
+}
+
+@media (max-width: 900px) {
+    .airport-transfer {
+        padding: 2rem 0 3rem;
+    }
+
+    .airport-transfer__card {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .airport-transfer__media {
+        position: relative;
+        height: 280px;
+        inset: auto;
+    }
+
+    .airport-transfer__image {
+        object-position: center 30%;
+    }
+
+    .airport-transfer__gradient-mask {
+        background: linear-gradient(180deg,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.4) 60%,
+                #ffffff 100%);
+    }
+
+    .airport-transfer__content {
+        max-width: 100%;
+        padding: 2.25rem 1.75rem 2.75rem;
+        align-items: center;
+        text-align: center;
+    }
+
+    .airport-transfer__heading-sub {
+        display: inline;
+    }
+
+    .airport-transfer__heading-sub::before {
+        content: " ";
+    }
+
+    .airport-transfer__features {
+        justify-content: center;
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .airport-transfer__actions {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .airport-transfer__btn {
+        width: 100%;
+        max-width: 320px;
+    }
+}
+
+@media (max-width: 480px) {
+    .airport-transfer__media {
+        height: 220px;
+    }
+
+    .airport-transfer__content {
+        padding: 1.75rem 1.25rem 2.25rem;
+    }
+
+    .airport-transfer__features {
+        gap: 1rem;
+    }
+
+    .airport-transfer__feature {
+        min-width: 70px;
+    }
+
+    .airport-transfer__icon-circle {
+        width: 42px;
+        height: 42px;
+    }
+
+    .airport-transfer__plane-icon,
+    .airport-transfer__driver-icon {
+        font-size: 1.15rem;
+    }
+
+    .airport-transfer__feature-svg {
+        font-size: 1.25rem;
+    }
+
+    .airport-transfer__feature-label {
+        font-size: 0.78rem;
+    }
+
+    .airport-transfer__btn {
+        font-size: 1.05rem;
+        padding: 0.8rem 1.75rem;
+        max-width: 100%;
+    }
+}

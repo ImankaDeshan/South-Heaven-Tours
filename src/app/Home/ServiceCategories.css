@@ -1,0 +1,144 @@
+/* ==========================================================================
+   Top Service Categories Section — South Heaven Tours
+   ========================================================================== */
+
+.service-categories {
+    background: var(--color-bg);
+    padding: 3.5rem 0 2.5rem;
+    position: relative;
+}
+
+.service-categories__inner {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 1.25rem;
+}
+
+/* Header */
+.service-categories__header {
+    text-align: center;
+    margin-bottom: 2.25rem;
+}
+
+.service-categories__eyebrow {
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--color-accent);
+    margin: 0 0 0.45rem;
+}
+
+.service-categories__heading {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+    color: var(--color-text);
+    margin: 0 auto;
+    line-height: 1.25;
+}
+
+.service-categories__heading-bold {
+    font-weight: 700;
+}
+
+/* Grid */
+.service-categories__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+}
+
+@media (min-width: 560px) {
+    .service-categories__grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .service-categories__grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.35rem;
+    }
+}
+
+.service-categories__item {
+    width: 100%;
+    min-width: 0;
+}
+
+/* Card */
+.service-categories__card {
+    position: relative;
+    display: block;
+    width: 100%;
+    border-radius: 22px;
+    overflow: hidden;
+    text-decoration: none;
+    transition: transform 0.3s ease;
+}
+
+.service-categories__card:hover,
+.service-categories__card:focus-visible {
+    transform: translateY(-4px);
+}
+
+.service-categories__card:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+.service-categories__image {
+    position: relative;
+    z-index: 0;
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 397 / 175;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.45s ease;
+}
+
+.service-categories__card:hover .service-categories__image {
+    transform: scale(1.04);
+}
+
+.service-categories__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: rgba(10, 22, 32, 0.16);
+    pointer-events: none;
+    transition: background var(--transition-base);
+}
+
+.service-categories__card:hover .service-categories__overlay {
+    background: rgba(10, 22, 32, 0.28);
+}
+
+.service-categories__title {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 1rem;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: clamp(1.1rem, 1.45vw, 1.32rem);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: #ffffff;
+    text-align: center;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+@media (max-width: 1023px) {
+    .service-categories__title {
+        font-size: clamp(1.15rem, 3.2vw, 1.4rem);
+    }
+}
