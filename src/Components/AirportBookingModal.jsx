@@ -13,6 +13,7 @@ import {
     FaPlaneDeparture
 } from "react-icons/fa";
 import { vehicleTypes } from "../data/vehicletype";
+import { getLocationSuggestions } from "../Utility/googlePlacesAutocomplete";
 import "./AirportBookingModal.css";
 
 // Active WhatsApp number
@@ -61,7 +62,6 @@ function AirportBookingModalForm({ onClose, initialDestination }) {
     // Autocomplete states
     const [pickupSuggestions, setPickupSuggestions] = useState([]);
     const [dropoffSuggestions, setDropoffSuggestions] = useState([]);
-    const [apiLoaded, setApiLoaded] = useState(false);
 
     const isSelectingPickup = useRef(true);
     const isSelectingDropoff = useRef(Boolean(initialDestination));
@@ -91,110 +91,46 @@ function AirportBookingModalForm({ onClose, initialDestination }) {
         }
     };
 
-    // Dynamically load Google Maps Places API script
-    useEffect(() => {
-        if (typeof window === "undefined") return;
-
-        if (window.google && window.google.maps && window.google.maps.places) {
-            setApiLoaded(true);
-            return;
-        }
-
-        const handleLoad = () => {
-            let attempts = 0;
-            const checkPlaces = setInterval(() => {
-                attempts++;
-                if (window.google && window.google.maps && window.google.maps.places) {
-                    setApiLoaded(true);
-                    clearInterval(checkPlaces);
-                } else if (attempts > 50) {
-                    clearInterval(checkPlaces);
-                }
-            }, 100);
-        };
-
-        let script = document.getElementById("google-maps-script");
-        if (!script) {
-            const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
-            if (apiKey) {
-                script = document.createElement("script");
-                script.id = "google-maps-script";
-                script.src = `https://maps.googleapis.com/maps/api/js?key=${apiKey}&libraries=places`;
-                script.async = true;
-                script.defer = true;
-                document.head.appendChild(script);
-            }
-        }
-
-        if (script) {
-            script.addEventListener("load", handleLoad);
-            if (script.complete || (script.readyState && script.readyState === "complete")) {
-                handleLoad();
-            }
-        }
-
-        return () => {
-            if (script) {
-                script.removeEventListener("load", handleLoad);
-            }
-        };
-    }, []);
-
-    const fetchPredictions = (inputVal, callback) => {
-        if (!inputVal.trim() || typeof window === "undefined" || !window.google || !window.google.maps || !window.google.maps.places) {
-            callback([]);
-            return;
-        }
-
-        try {
-            const service = new window.google.maps.places.AutocompleteService();
-            service.getPlacePredictions(
-                {
-                    input: inputVal,
-                    componentRestrictions: { country: "lk" },
-                    types: ["geocode", "establishment"]
-                },
-                (predictions, status) => {
-                    if (status === window.google.maps.places.PlacesServiceStatus.OK && predictions) {
-                        callback(predictions);
-                    } else {
-                        callback([]);
-                    }
-                }
-            );
-        } catch (e) {
-            callback([]);
-        }
-    };
-
     // Debounced autocomplete predictions
     useEffect(() => {
         if (isSelectingPickup.current) {
             isSelectingPickup.current = false;
             return;
         }
-        if (!apiLoaded) return;
 
-        const delayDebounceFn = setTimeout(() => {
-            fetchPredictions(pickup, setPickupSuggestions);
+        let isActive = true;
+        const delayDebounceFn = setTimeout(async () => {
+            const suggestions = await getLocationSuggestions(pickup);
+            if (isActive) {
+                setPickupSuggestions(suggestions);
+            }
         }, 300);
 
-        return () => clearTimeout(delayDebounceFn);
-    }, [pickup, apiLoaded]);
+        return () => {
+            isActive = false;
+            clearTimeout(delayDebounceFn);
+        };
+    }, [pickup]);
 
     useEffect(() => {
         if (isSelectingDropoff.current) {
             isSelectingDropoff.current = false;
             return;
         }
-        if (!apiLoaded) return;
 
-        const delayDebounceFn = setTimeout(() => {
-            fetchPredictions(dropoff, setDropoffSuggestions);
+        let isActive = true;
+        const delayDebounceFn = setTimeout(async () => {
+            const suggestions = await getLocationSuggestions(dropoff);
+            if (isActive) {
+                setDropoffSuggestions(suggestions);
+            }
         }, 300);
 
-        return () => clearTimeout(delayDebounceFn);
-    }, [dropoff, apiLoaded]);
+        return () => {
+            isActive = false;
+            clearTimeout(delayDebounceFn);
+        };
+    }, [dropoff]);
 
     // Hide dropdowns when clicking outside
     useEffect(() => {
