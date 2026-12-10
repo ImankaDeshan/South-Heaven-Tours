@@ -4,7 +4,6 @@ import { useState, useEffect, useRef } from "react";
 import Navbar from "../../Components/Navbar.jsx";
 
 import ScrollReveal from "../../Components/ScrollReveal.jsx";
-import { useTheme } from "../../Components/Themecontent";
 import { vehicleTypes } from "../../data/vehicletype.js";
 import {
     FaUsers,
@@ -20,7 +19,6 @@ import {
 import './Vehicles.css'
 
 function Vehicles() {
-    const { theme } = useTheme();
     const sliderRef = useRef(null);
     const [canScrollLeft, setCanScrollLeft] = useState(false);
     const [canScrollRight, setCanScrollRight] = useState(true);
@@ -134,8 +132,7 @@ function Vehicles() {
                         <div className="vehicles-slider__track-wrapper">
                             <div className="vehicles-slider__track" ref={sliderRef}>
                                 {vehicleTypes.map((vehicle) => {
-                                    // Dynamic image selection based on theme
-                                    const currentImg = theme === "dark" ? vehicle.image.dark : vehicle.image.light;
+                                    const currentImg = vehicle.image.light;
 
                                     return (
 

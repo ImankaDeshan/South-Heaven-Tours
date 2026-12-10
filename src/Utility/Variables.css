@@ -41,24 +41,6 @@
     --transition-base: 200ms ease;
 }
 
-[data-theme="dark"] {
-    --color-bg: #0a1620;
-    --color-bg-soft: #0f2029;
-    --color-surface: #101f29;
-    --color-text: #ffffff;
-    --color-text-soft: #a9b8c2;
-    --color-text-inverse: #0a1620;
-    --color-border: rgba(255, 255, 255, 0.1);
-    --color-primary: #4fb8d6;
-    --color-primary-strong: #7fd0e6;
-    --color-accent: #e9b85b;
-    --color-accent-strong: #f0c877;
-    --color-overlay: rgba(10, 47, 61, 0.8);
-    --hero-overlay-light: rgba(10, 47, 61, 0.55);
-    --rating-star-color: #a9b8c2;
-    --tag-background-color: #203546;
-}
-
 body {
     background: var(--color-bg);
     color: var(--color-text);

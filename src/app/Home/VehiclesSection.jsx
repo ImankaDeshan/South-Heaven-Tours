@@ -4,14 +4,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { FaUsers, FaSuitcase, FaArrowRight } from "react-icons/fa";
 import ScrollReveal from "../../Components/ScrollReveal.jsx";
-import { useTheme } from "../../Components/Themecontent";
 import { vehicleTypes } from "../../data/vehicletype.js";
 import "./VehiclesSection.css";
 
 export default function VehiclesSection() {
-    const { theme, mounted } = useTheme();
-    const isDark = mounted && theme === "dark";
-
     return (
         <section
             className="home-vehicles"
@@ -41,9 +37,7 @@ export default function VehiclesSection() {
 
                 <div className="home-vehicles__grid">
                     {vehicleTypes.map((vehicle, index) => {
-                        const imgSrc = isDark
-                            ? vehicle.image.dark
-                            : vehicle.image.light;
+                        const imgSrc = vehicle.image.light;
 
                         return (
                             <ScrollReveal

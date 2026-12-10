@@ -288,12 +288,6 @@
     }
 }
 
-/* Dark mode overrides for select option backgrounds */
-[data-theme="dark"] .booking-select-field option {
-    background-color: var(--color-surface);
-    color: var(--color-text);
-}
-
 /* Vehicle Selection Section */
 .booking-vehicle-selection {
     display: flex;
@@ -333,11 +327,6 @@
     border-color: var(--color-primary);
 
     box-shadow: 0 4px 12px rgba(20, 119, 143, 0.15);
-}
-
-[data-theme="dark"] .booking-vehicle-tile--selected {
-
-    border-color: var(--color-primary);
 }
 
 .vehicle-image {

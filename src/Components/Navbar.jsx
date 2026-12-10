@@ -7,12 +7,9 @@ import {
     FaWhatsapp,
     FaEnvelope,
     FaGlobe,
-    FaSun,
-    FaMoon,
     FaBars,
     FaTimes,
 } from "react-icons/fa";
-import { useTheme } from "./Themecontent";
 import { navLinks, languages } from "../Utility/Navlinks";
 import "./Navbar.css";
 
@@ -21,7 +18,6 @@ const CONTACT_EMAIL = "southheaventours@gmail.com"; // TODO: replace with real e
 
 function Navbar() {
     const pathname = usePathname();
-    const { theme, toggleTheme, mounted } = useTheme();
     const [menuOpen, setMenuOpen] = useState(false);
     const [langOpen, setLangOpen] = useState(false);
     const [activeLang, setActiveLang] = useState(languages[0]);
@@ -123,15 +119,6 @@ function Navbar() {
                             </ul>
                         )}
                     </div>
-
-                    <button
-                        type="button"
-                        className="navbar__icon-btn"
-                        aria-label={!mounted ? "Toggle theme" : theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
-                        onClick={toggleTheme}
-                    >
-                        {!mounted || theme === "light" ? <FaMoon aria-hidden="true" /> : <FaSun aria-hidden="true" />}
-                    </button>
 
                     <button
                         type="button"

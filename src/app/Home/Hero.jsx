@@ -5,19 +5,16 @@ import Link from "next/link";
 import { locationHome } from "../../data/Locationhome";
 import HeroLocationSlider from "./Herolocationslider.jsx";
 import HeroReviewsPanel from "./Heroreviewspanel.jsx";
-import { useTheme } from "../../Components/Themecontent";
 import ScrollReveal from "../../Components/ScrollReveal.jsx";
 import BookingModal from "../../Components/BookingModal.jsx";
 import "./Hero.css";
 
-const Cut1 = "/images/Hero/Cut-dark.png";
 const Cut2 = "/images/Hero/Cut-light.png";
 
 
 const SLIDE_INTERVAL_MS = 5000;
 
 function Hero() {
-    const { theme } = useTheme();
     const [activeIndex, setActiveIndex] = useState(0);
     const [isBookingOpen, setIsBookingOpen] = useState(false);
     // Two stacked background layers so we can cross-fade instead of
@@ -71,7 +68,7 @@ function Hero() {
             </div>
             <div className="hero__overlay" />
             <div className="hero-cut">
-                <img src={theme === "dark" ? Cut1 : Cut2} alt="" className="cut" />
+                <img src={Cut2} alt="" className="cut" />
             </div>
 
             <ScrollReveal className="hero__content" variant="fade-up" duration={1000}>

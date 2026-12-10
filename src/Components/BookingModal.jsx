@@ -2,7 +2,6 @@
 
 import { useState, useEffect, useRef } from "react";
 import { FaMapMarkerAlt, FaCalendarAlt, FaClock, FaUserFriends, FaTimes, FaGlobe, FaWhatsapp } from "react-icons/fa";
-import { useTheme } from "./Themecontent";
 import { vehicleTypes } from "../data/vehicletype";
 import "./BookingModal.css";
 
@@ -21,7 +20,6 @@ function formatTime12H(time24) {
 }
 
 function BookingModal({ isOpen, onClose }) {
-    const { theme } = useTheme();
     const [pickup, setPickup] = useState("");
     const [dropoff, setDropoff] = useState("");
     const [date, setDate] = useState("");
@@ -366,7 +364,7 @@ Vehicle type - ${selectedVehicle}`;
                             </div>
                             {vehicleTypes.map((vehicle) => {
                                 const isSelected = selectedVehicle === vehicle.name;
-                                const currentImg = theme === "dark" ? vehicle.image.dark : vehicle.image.light;
+                                const currentImg = vehicle.image.light;
                                 return (
                                     <div key={vehicle.id}
                                         className={`booking-vehicle-tile ${isSelected ? "booking-vehicle-tile--selected" : ""}`}

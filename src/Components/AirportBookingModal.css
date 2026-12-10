@@ -133,11 +133,6 @@
     box-shadow: 0 3px 10px rgba(10, 47, 61, 0.25);
 }
 
-[data-theme="dark"] .airport-modal-slider-thumb {
-    background: var(--color-primary);
-    box-shadow: 0 3px 10px rgba(79, 184, 214, 0.3);
-}
-
 .airport-modal-slider-track--arrivals .airport-modal-slider-thumb {
     transform: translateX(0%);
 }
@@ -177,10 +172,6 @@
     color: #ffffff !important;
 }
 
-[data-theme="dark"] .airport-modal-slider-option--active {
-    color: #0a1620 !important;
-}
-
 .airport-modal-slider-option--active .airport-modal-slider-icon {
     transform: scale(1.1);
 }
@@ -197,12 +188,6 @@
     align-items: center;
     justify-content: center;
     text-align: center;
-}
-
-[data-theme="dark"] .airport-modal-route-indicator {
-    color: var(--color-primary);
-    background: rgba(79, 184, 214, 0.1);
-    border-color: rgba(79, 184, 214, 0.2);
 }
 
 /* --------------------------------------------------------------------------
@@ -239,10 +224,6 @@
     align-items: center;
 }
 
-[data-theme="dark"] .airport-input-icon {
-    color: var(--color-primary);
-}
-
 .airport-input-wrapper {
     flex: 1;
     display: flex;
@@ -276,10 +257,6 @@
 
 }
 
-[data-theme="dark"] .airport-input-label {
-    color: var(--color-primary);
-}
-
 .airport-input-label-small {
     font-size: 0.7rem;
     font-weight: 700;
@@ -288,10 +265,6 @@
     margin-bottom: 0.25rem;
     letter-spacing: 0.05em;
     display: flex;
-}
-
-[data-theme="dark"] .airport-input-label-small {
-    color: var(--color-primary);
 }
 
 .airport-badge {
@@ -303,11 +276,6 @@
     color: #ffffff;
     padding: 0.15rem 0.5rem;
     border-radius: var(--radius-full);
-}
-
-[data-theme="dark"] .airport-badge {
-    background: var(--color-primary);
-    color: #0a1620;
 }
 
 /* Input Fields */
@@ -345,10 +313,6 @@
     color: var(--color-ocean-700);
     font-size: 1rem;
     pointer-events: none;
-}
-
-[data-theme="dark"] .airport-field-inline-icon {
-    color: var(--color-primary);
 }
 
 .airport-input-field--date,
@@ -488,10 +452,6 @@
     box-shadow: 0 4px 12px rgba(20, 119, 143, 0.15);
 }
 
-[data-theme="dark"] .airport-vehicle-tile--selected {
-    border-color: var(--color-primary);
-}
-
 .airport-vehicle-icon-placeholder {
     height: 38px;
     display: flex;
@@ -500,10 +460,6 @@
     color: var(--color-primary);
     font-size: 1.5rem;
     margin-bottom: 0.35rem;
-}
-
-[data-theme="dark"] .airport-vehicle-icon-placeholder {
-    color: var(--color-primary);
 }
 
 .airport-vehicle-image-wrapper {

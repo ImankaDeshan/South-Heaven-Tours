@@ -67,10 +67,6 @@
     transition: transform var(--transition-base), opacity var(--transition-base), width var(--transition-base), right var(--transition-base);
 }
 
-[data-theme="dark"] .contact-page__bg-map {
-    filter: brightness(0.8) contrast(1.15) invert(0.05);
-}
-
 /* Tablet: form + details side by side */
 @media (min-width: 720px) {
     .contact-page__grid {
@@ -112,10 +108,5 @@
         opacity: 0.12;
         z-index: 0;
         filter: none;
-    }
-
-    [data-theme="dark"] .contact-page__bg-map {
-        filter: brightness(0.7) contrast(1.1) invert(0.05);
-        opacity: 0.08;
     }
 }

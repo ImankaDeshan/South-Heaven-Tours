@@ -12,7 +12,6 @@ import {
     FaPlaneArrival,
     FaPlaneDeparture
 } from "react-icons/fa";
-import { useTheme } from "./Themecontent";
 import { vehicleTypes } from "../data/vehicletype";
 import "./AirportBookingModal.css";
 
@@ -47,8 +46,6 @@ export default function AirportBookingModal({ isOpen, onClose, initialDestinatio
 }
 
 function AirportBookingModalForm({ onClose, initialDestination }) {
-    const { theme } = useTheme();
-
     // Transfer Type: 'arrivals' | 'dropoff'
     const [transferType, setTransferType] = useState("arrivals");
 
@@ -463,7 +460,7 @@ Vehicle type - ${selectedVehicle}`;
                             </div>
                             {vehicleTypes.map((vehicle) => {
                                 const isSelected = selectedVehicle === vehicle.name;
-                                const currentImg = theme === "dark" ? vehicle.image.dark : vehicle.image.light;
+                                const currentImg = vehicle.image.light;
                                 return (
                                     <div
                                         key={vehicle.id}

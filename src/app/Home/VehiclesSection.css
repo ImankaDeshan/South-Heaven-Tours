@@ -124,10 +124,6 @@
     transition: transform var(--transition-base), border-color var(--transition-base);
 }
 
-[data-theme="dark"] .home-vehicles__card {
-    background: #0c1821;
-}
-
 .home-vehicles__card:hover,
 .home-vehicles__card:focus-visible {
     transform: translateY(-3px);

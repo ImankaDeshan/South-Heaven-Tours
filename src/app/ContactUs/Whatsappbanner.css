@@ -1,5 +1,5 @@
 .whatsapp-banner {
-    /* Rich, brand-aligned ocean gradient - consistent in light and dark mode for high brand recall */
+    /* Rich, brand-aligned ocean gradient for high brand recall */
     background: linear-gradient(135deg, var(--color-ocean-900) 0%, #0c4355 100%);
     border-radius: 24px;
     padding: 1rem;
@@ -16,10 +16,6 @@
     margin-top: 1rem;
     max-width: var(--container-max);
 
-}
-
-[data-theme="dark"] .whatsapp-banner {
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
 }
 
 /* Subtle background accent glow */

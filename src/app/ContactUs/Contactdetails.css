@@ -43,11 +43,6 @@
     box-shadow: 0 10px 25px rgba(10, 47, 61, 0.05);
 }
 
-/* Specific box shadow for dark theme card hover */
-[data-theme="dark"] .contact-details__card:hover {
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
-}
-
 .contact-details__icon {
     display: inline-flex;
     align-items: center;

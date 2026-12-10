@@ -22,7 +22,6 @@ import { BsArrowRightCircle } from "react-icons/bs";
 import Navbar from "../../Components/Navbar";
 import ScrollReveal from "../../Components/ScrollReveal.jsx";
 import AirportBookingModal from "../../Components/AirportBookingModal.jsx";
-import { useTheme } from "../../Components/Themecontent";
 import { vehicleTypes } from "../../data/vehicletype.js";
 import "./AirportTransfers.css";
 
@@ -158,8 +157,6 @@ function getRouteDestination(routeTo) {
 export default function AirportTransfersContent() {
     const [isBookingOpen, setIsBookingOpen] = useState(false);
     const [selectedDestination, setSelectedDestination] = useState("");
-    const { theme, mounted } = useTheme();
-    const isDark = mounted && theme === "dark";
 
     const handleOpenBooking = (destination = "") => {
         setSelectedDestination(destination);
@@ -445,9 +442,7 @@ export default function AirportTransfersContent() {
 
                         <div className="airport-fleet__grid">
                             {vehicleTypes.map((vehicle, idx) => {
-                                const imgSrc = isDark
-                                    ? vehicle.image.dark
-                                    : vehicle.image.light;
+                                const imgSrc = vehicle.image.light;
 
                                 return (
                                     <ScrollReveal
